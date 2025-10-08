@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Losowy przydział formularza</title>
+  <script>
+    // Lista linków do formularzy
+    const urls = [
+      "https://docs.google.com/forms/d/e/1FAIpQLSf2SQD14CeMVMCt8jSsEd7VGAoRvmLweVDaQNCVjMtmKX19Eg/viewform?usp=header",
+      "https://docs.google.com/forms/d/e/1FAIpQLScnxIyjLSe6wvFdB2NrZ2oDSWr7ywdS4XfeLE6x_9yOTfOQIg/viewform?usp=header",
+      "https://docs.google.com/forms/d/e/1FAIpQLSc7Sqc1boR40etdyGZpNkqo3mx2nwgrpUds4u1OrDQcOHed3Q/viewform?usp=header"
+    ];
+
+    // Losowanie formularza
+    const randomIndex = Math.floor(Math.random() * urls.length);
+    const chosenURL = urls[randomIndex];
+
+    // Przekierowanie po krótkim opóźnieniu (dla estetyki)
+    setTimeout(() => {
+      window.location.href = chosenURL;
+    }, 1200);
+  </script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff7d6;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .spinner {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #f4b400;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="spinner"></div>
+  <p>Trwa losowanie formularza... proszę czekać.</p>
+</body>
+</html>
